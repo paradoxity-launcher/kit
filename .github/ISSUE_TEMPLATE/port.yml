@@ -1,0 +1,58 @@
+name: I made a port
+description: Your game or port runs, and you would like it in the launcher
+labels: [new port]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nice! Tell us what we need to look through it. **Please attach no files here**, links are enough. What happens next: [how a port gets into the launcher](https://github.com/paradoxity-launcher/.github/blob/main/CONTRIBUTING.md#bring-a-port).
+  - type: input
+    id: what
+    attributes:
+      label: Which game is it?
+      description: Its name, and a link to a clip or a picture if there is one.
+    validations:
+      required: true
+  - type: dropdown
+    id: whose
+    attributes:
+      label: Whose is it?
+      options:
+        - I made it
+        - I have the permission of whoever made it
+        - It is a port of an older game, and players bring their own copy
+        - It is a modpack or a mod
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where is its source, and how is it built?
+      description: A link, and the lines that build it from nothing. We build every port ourselves before we sign it. Isn't it public? Say so, and we find a way.
+    validations:
+      required: true
+  - type: textarea
+    id: parts
+    attributes:
+      label: Which parts are by others?
+      description: Engines, libraries, art, music, and their licences. This decides what may be in the pack, so please don't leave anything out.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: Where did you try it, and what doesn't work yet?
+      description: The device is enough, we need nothing about you. Nothing on this list counts against you.
+    validations:
+      required: true
+  - type: checkboxes
+    id: yes
+    attributes:
+      label: Before you send it
+      options:
+        - label: No file of a commercial game is in the pack.
+          required: true
+        - label: I may hand on everything that is in it.
+          required: true
+        - label: You may build it, sign it and offer it in the launcher, for as long as I want that.
+          required: true

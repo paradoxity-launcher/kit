@@ -1,0 +1,11 @@
+# What is built
+paradox/target/
+sample-port/build/
+__pycache__/
+*.paradox
+
+# Keys never belong here
+*.pem
+*.key
+*.p12
+private-words.txt

@@ -1,0 +1,38 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tools:
+    name: Packs and tools
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            paradox/target
+          key: tools-${{ runner.os }}-${{ hashFiles('paradox/Cargo.lock') }}
+      - run: cargo test --workspace --locked
+        working-directory: paradox
+      - run: cargo build --release --locked -p paradox-cli -p paradox-packer
+        working-directory: paradox
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tools-windows
+          path: |
+            paradox/target/release/paradox.exe
+            paradox/target/release/ParadoxPacker.exe
+          retention-days: 7
