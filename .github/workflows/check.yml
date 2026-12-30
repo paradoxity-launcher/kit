@@ -29,10 +29,3 @@ jobs:
         working-directory: paradox
       - run: cargo build --release --locked -p paradox-cli -p paradox-packer
         working-directory: paradox
-      - uses: actions/upload-artifact@v7
-        with:
-          name: tools-windows
-          path: |
-            paradox/target/release/paradox.exe
-            paradox/target/release/ParadoxPacker.exe
-          retention-days: 7
