@@ -64,7 +64,7 @@ This is a whole one, from our own sample game. Only most of its signs are left o
 | `popup` | What the game shows for an achievement. A piece, and `at` [from the right, from the top], `high`, `wide`, `gap`, `picture` its size. `note` colours the small line |
 | `counter` | `left` or `right`: the upper corner for the FPS counter, when the game itself shows something in the middle of the top edge (a compass). Normally it stands there |
 | `loading` | `back`, `shade`. One of: `strip` {`file`, `pictures` beside each other, `seconds`, `size`}, `turn` {`file`, `size`, `steps`, `seconds`}, `bar` a piece. `flash` a colour for the last moment |
-| `goals` | One sheet: `file`, `columns`, `rows`, in the order of the list. `states`: 3 when the sheet has three parts below each other (not yet, earned, in the pop-up). Without it what is missing gets grey. `room` in % around a picture, `full` the numbers of those that need none |
+| `goals` | One sheet: `file`, `columns`, `rows`, in the order of the list. `states`: 3 when the sheet has three parts below each other (not yet, earned, in the pop-up). Without it what is missing gets grey. `room` in % around a picture, `full` the numbers of those that need none. Where another picture lies right beside one, its outermost dots aren't drawn: they would show a thin line of the neighbour (`piece` in `parts/Pictures.kt`) |
 | `sounds` | `move`, `ok`, `back`, `tab`, `no`, `start`, `popup`, `popup_gone`: see "Sounds, music, letters" |
 | `signs` | See "The signs of the controllers" |
 | `partial` | `true`: only some parts, all of them made for this port. It is worn when nothing fuller of the game is there (section 7). `pixel` then speaks only of the signs |
@@ -144,3 +144,13 @@ lets it fade away. A piece that just breaks off sounds like a fault.
 **A word with a missing letter is drawn in house letters as a whole**, never half of it.
 A `woff` from a web page is fine too, the launcher unpacks it. How big letters are is judged by how tall they look, not by their number: a skin whose small letters look smaller than the house's 24 gets a bigger size by itself.
 The name on a game without a cover is always in house letters: it belongs to another game than the one in front.
+
+## 5. When the art isn't yours
+
+Every player can see the look all the same: your port makes it on the player's own device, out of the player's own disc or folder.
+
+1. Say `"makes_skin": true` in `port.json`.
+2. Export `int32_t paradox_port_skin(const char* folder, void (*percent)(int32_t))`. It writes a finished look into the empty folder, `skin.json` last, and returns 0.
+3. Put your own colours and signs into the pack as a small look with `"partial": true`. The page wears them until yours is ready, and the signs always come from there.
+
+The launcher asks for it by itself: after the disc was read, and once for each new version of the game. It does so in a process of its own, without a window and with an empty folder for saves. It has 60 seconds, and a game that starts goes first. The music may be a `wav`, the launcher packs it. The header in `native-host/include` says the rest.
