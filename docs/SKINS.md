@@ -14,7 +14,7 @@ python tools\skin\pack.py mygame mygame.paradox # a pack of its own, to try it
 
 ## 1. `skin.json`
 
-This is a whole one, from our own sample game. Only 43 of its 45 signs are left out:
+This is a whole one, from our own sample game. Only most of its signs are left out:
 
 ```json
 {
@@ -67,6 +67,7 @@ This is a whole one, from our own sample game. Only 43 of its 45 signs are left 
 | `goals` | One sheet: `file`, `columns`, `rows`, in the order of the list. `states`: 3 when the sheet has three parts below each other (not yet, earned, in the pop-up). Without it what is missing gets grey. `room` in % around a picture, `full` the numbers of those that need none |
 | `sounds` | `move`, `ok`, `back`, `tab`, `no`, `start`, `popup`, `popup_gone`: see "Sounds, music, letters" |
 | `signs` | See "The signs of the controllers" |
+| `partial` | `true`: only some parts, all of them made for this port. It is worn when nothing fuller of the game is there (section 7). `pixel` then speaks only of the signs |
 
 ## 2. A piece
 
@@ -91,27 +92,32 @@ Then look at a wide button, a small one and a tall panel. If a pattern along the
 
 ## 3. The signs of the controllers
 
-The small button pictures in the bottom line, in lists, in the menu over the game and on the keyboard. Every game has them in its own art, **for all controllers**.
+The small button pictures in the bottom line, in lists, in the menu over the game, on the keyboard, **and in the game's own texts** ("Press A", tips, lists of moves). Every game has them in its own art, **for all controllers**.
 
 1. The game's own signs, wherever it has them, unchanged.
 2. What it lacks is made from its own blank button and its own letters.
 3. A game without any gets them from its button's colours or dots.
-4. **A set is whole, or the whole set is the house look.** Never two styles beside each other. That is 45 signs:
+4. **A set is whole, or the whole set is the house look.** Never two styles beside each other. That is 52 signs, 45 for the launcher and 7 for what a game writes itself:
 
 | Names | |
 |---|---|
 | `x_`, `p_`, `n_` with BOTTOM, RIGHT, LEFT, TOP, L1, R1, L2, R2, SELECT, START, L3, R3 | Xbox, PlayStation, Nintendo. Named by the place on the controller, as in `PadButton`, never by the letter |
 | `SIDE`, `UPDOWN` | The two directions |
 | `k_Enter`, `k_Back`, `k_G`, `k_E`, `k_Q`, `k_X`, `k_SIDE` | Keyboard |
+| `UP`, `DOWN`, `LEFT`, `RIGHT` | One direction, for a move or a tip: its arrow bright and bigger, the other three dark. At 38 dots high one glance has to be enough |
+| `CROSS` | The whole cross |
+| `START_SHAPE`, `SELECT_SHAPE` | The triangle and the square that some handhelds print instead of Start and Select |
 
 One sheet, all signs equally `high`, `at` gives x, y and width of each.
 
 - **Yes stands out** in every set: filled, brighter or in the game's colour. On Nintendo that is the right button.
 - They follow the hands. The player can fix a set, and sees the whole of it in the list. Touch shows words.
-- One function draws every button (`ui/buttons`). It looks into the skin first. So the pictures a game asks for with `button_icon` (SDK v6) match too.
-- Handhelds that print a triangle and a square for Start and Select keep them.
+- **What a game asks for with `button_icon` are the signs of its look** (`skin/SignPicture.kt`, since 2026-12-31). The game does nothing for it: it gets a picture as high as it asks for, with a little air above and below. Pixel looks grow by whole dots. If one of the 7 is missing, the game gets the whole set of the house. `check.py` says so.
+- A game asks early, often before its look is read. It waits for the look then, up to three seconds, or its texts would keep the buttons of the house until it is started again.
+- Handhelds that print a triangle and a square for Start and Select keep them, in the material of the look.
+- `make_signs.py` makes all 52. A look that is older gets the new ones with `--add`: pictures in a folder, named like the signs, go onto the sheet that is there.
 
-**The cloud**: under the menu stands whether the save is in the cloud. It is the 46th to 51st sign of the sheet: `cloud_NOTHING`, `cloud_HERE`, `cloud_SAVED`, `cloud_MOVING`, `cloud_WAITS`, `cloud_ASKS`. They may be missing, then the thin
+**The cloud**: under the menu stands whether the save is in the cloud. Six more signs on the same sheet: `cloud_NOTHING`, `cloud_HERE`, `cloud_SAVED`, `cloud_MOVING`, `cloud_WAITS`, `cloud_ASKS`. They may be missing, then the thin
 cloud of the house stands there, which looks like a stranger beside a dressed page. So make them. No game brings a cloud of its own, so it is built out of what the signs are made of:
 
 1. Enlarge the blank button of the signs and note its rings from outside to inside with colour and width, its middle, its glow and shine, the edge of its letters. A pixel game: its few colours, darkest first.

@@ -12,6 +12,10 @@ Each game brings its own layout and art.
 - **Only what the screen needs:** Confirm on a title screen, directions and Back in menus, the full set in play.
 - **Names:** every button has an action name: Attack, Jump, Grab. Tips use the same name.
 - 48 dp is the smallest target, with 8 dp between targets. Thumbs reach the lower corners. Keep the centre free.
+- **A finger counts exactly where the button is drawn**. No invisible border around it, and beside a round one is beside it, also inside the square around it. The finger next to a button is meant
+  for the game. A button that is hard to hit gets bigger, in its picture too. The launcher does this for what a game sends it (`ExactTouch` and the round pictures of `TouchSkin`). A game that draws its buttons itself has to do the same.
+- **What the player does most always has a button**, also with empty hands and also where tapping the thing itself works. A moving enemy is hard to hit with a finger. The button helps: it
+  means the enemy a little beside the middle too, never a pet or somebody peaceful. And a short press counts as much as a long one: the game may need a moment until it looks who was meant.
 - A held and a pressed look, 10 to 15 % smaller or brighter, so the player sees the touch.
 - The player can move, resize and hide them, per game: menu > Settings > Controls > Move the touch buttons (below).
 - Touching the screen shows them. Player 1's controller hides them, but never cuts off a finger that is still down. When Play was pressed with a finger and there is no controller, they are there from the first picture.
@@ -26,10 +30,11 @@ Each game brings its own layout and art.
 - The button that opens the menu can be moved, but not hidden: without it a finger could not get back to where it is brought back.
 - Saved in `files/touch/` as a distance from the game's own place, so a new version of the game can still move its buttons (`runner/TouchPlaces.kt`).
 - **A game that draws its buttons itself** says `"own": true` in its layout. The launcher then draws none, moves none, and takes the touch of one button only: the one that opens the menu. "Move the touch buttons" sends the game the setting `touch.edit` = `1`, the game shows its own editor and reports `touch.edit` = `0` when the player is done.
+- **The number of pictures per second** stands in the corner the look names (`counter`). A game that has something there says in its layout where it is free: `"speed": {"x": 134, "y": 44}`, the middle of its left edge in dp, or `"speed": false` on a page that is full.
 
 **What a game brings:** one sheet with its button pictures (`art.touch`), `touch_skin` with their places on it, and `set_touch_layout` (SDK v5) with every new screen of the game: which buttons are there, where, how big, and what
 each one presses. One of them has `"guide": true` and opens the menu. `python tools/skin/make_touch.py` packs the pictures and says what is missing, off the screen or smaller than a finger needs.
-`touch_actions` and `touch_accent` dressed the launcher's own pad. They are not read any more. A new game leaves them out.
+`touch_actions` dressed the launcher's own pad. It is not read any more, and a new game leaves it out. `touch_accent` is the game's colour now ([GAME.md](GAME.md)).
 
 ### The whole screen (SDK v8)
 
@@ -67,7 +72,7 @@ a new build that does.
 | To tell that the player changed a setting in the game's own menu | `report_setting`. The launcher shows and keeps it |
 | To pause while the Paradox menu is open | reads `menu_open` |
 | To know whether to name touch buttons or the controller's | reads the setting `touch_in_use`, live. `touch_player` says whose they are (0: none are shown), to keep health bars clear of them |
-| The picture or name of a button | `button_icon`, `button_name`: the same picture the launcher draws, in the set, colours and confirm side the player chose. Ask again when `button_layout` changes |
+| The picture or name of a button | `button_icon`, `button_name`: the same picture the launcher draws, in the art of the game's look and in the set and confirm side the player chose. Ask again when `button_layout` changes |
 | Steady speed | `report_work`: how long a frame took to make, so Android raises the clocks in time |
 | The fingers on the open screen | `next_touch` (SDK v8), above under "The whole screen" |
 
