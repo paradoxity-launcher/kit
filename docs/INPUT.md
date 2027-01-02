@@ -33,7 +33,7 @@ Each game brings its own layout and art.
 - **The number of pictures per second** stands in the corner the look names (`counter`). A game that has something there says in its layout where it is free: `"speed": {"x": 134, "y": 44}`, the middle of its left edge in dp, or `"speed": false` on a page that is full.
 
 **What a game brings:** one sheet with its button pictures (`art.touch`), `touch_skin` with their places on it, and `set_touch_layout` (SDK v5) with every new screen of the game: which buttons are there, where, how big, and what
-each one presses. One of them has `"guide": true` and opens the menu. `python tools/skin/make_touch.py` packs the pictures and says what is missing, off the screen or smaller than a finger needs.
+each one presses. The game reads the sheet straight out of its pack when it starts. There is no copy of it that could be missing (README rule 24). One of them has `"guide": true` and opens the menu. `python tools/skin/make_touch.py` packs the pictures and says what is missing, off the screen or smaller than a finger needs.
 `touch_actions` dressed the launcher's own pad. It is not read any more, and a new game leaves it out. `touch_accent` is the game's colour now ([GAME.md](GAME.md)).
 
 ### The whole screen (SDK v8)

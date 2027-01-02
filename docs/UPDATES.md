@@ -109,6 +109,7 @@ Everything can lie in one folder. For a release it shouldn't: a complaint about 
   - one entry per game: `id`, `kind`, `title`, `version`, `build`, `size`, `sha256`, `pack`, `index`, `index_size`, `index_sha256`, `notes`, `target_game`, and `updates_from`, which maps each older build to its download size;
   - `at`, for a game whose files don't lie beside the list: the base addresses, each ending in `/`. `pack`, `index` and `art` are read from there;
   - `disc` (the id of the disc a player brings) and `copy` (what they bring from a PC), out of the pack's `requires_disc` and `requires_copy`. Launchers say it before the download. Older ones ignore both;
+  - `copy_from`: earlier versions of that copy which a launcher renews by itself, and how many bytes it loads from the makers for that;
   - `history` with the notes of older versions, so that someone who missed several sees all of them. Older launchers ignore it;
   - the launcher's entry: `kind` is `launcher`, `id` is the package name, `build` is the APK's SHA-256, plus `version_code` (Android's versionCode) and `signers` (SHA-256 of each signing certificate). Launchers without launcher updates ignore it.
 - **`.pidx`:** the magic `PXIDX01\0` plus a gzip body. The body holds the pack size, the whole-pack SHA-256, and for each piece its length and the first 16 bytes of its SHA-256.
